@@ -30,7 +30,7 @@ Con una sola gasolinera se muestra el semáforo con la explicación. Con dos o m
 
 El botón **Comparativa actual** de la cabecera sirve para ver cómo cambió una gasolinera que ya está registrada:
 
-1. Se elige la gasolinera de la lista.
+1. Se elige la gasolinera entre las tarjetas de todas las registradas (cada una muestra su semáforo, utilidad y margen).
 2. El programa guarda una copia de sus datos de ese momento (tabla `respaldos`).
 3. Se pasa por los mismos 5 pasos para escribir los datos nuevos.
 4. Al terminar los riesgos se muestra la comparativa: el semáforo de antes y de ahora, una tabla con cada cifra (antes, ahora y cambio) y una frase que resume si mejoró o empeoró.

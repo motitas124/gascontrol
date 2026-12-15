@@ -657,7 +657,8 @@ textarea:focus-visible {
   .comparacion__tabla {
     font-size: 0.8rem;
   }
-  .comparacion__tabla th, .comparacion__tabla td {
+  .comparacion__tabla th,
+  .comparacion__tabla td {
     padding: 7px 4px;
   }
   .comparacion__tabla .comparacion__cambio {
@@ -692,4 +693,122 @@ textarea:focus-visible {
 }
 .actualizando__formulario {
   margin: 0;
+}
+
+.listado {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 480px) {
+  .listado {
+    grid-template-columns: 1fr;
+  }
+}
+.listado__item {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(18, 38, 63, 0.08);
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  border-left-width: 6px;
+}
+.listado__item--rojo {
+  border-left-color: #C62828;
+}
+.listado__item--amarillo {
+  border-left-color: #F5B700;
+}
+.listado__item--verde {
+  border-left-color: #1E8E3E;
+}
+.listado__cabeza {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.listado__nombre {
+  margin: 0 0 6px;
+  color: #12263F;
+  font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.15;
+  flex: 1 1 8rem;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.listado__ubicacion {
+  margin: 0 0 14px;
+  color: #566373;
+}
+.listado__estado {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.listado__estado--rojo {
+  background: #C62828;
+}
+.listado__estado--amarillo {
+  background: #F5B700;
+}
+.listado__estado--verde {
+  background: #1E8E3E;
+}
+.listado__estado--amarillo {
+  color: #1B1B1B;
+}
+.listado__cifras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #F6F9FC;
+}
+.listado__cifras dt {
+  color: #566373;
+  font-size: 0.8rem;
+}
+.listado__cifras dd {
+  margin: 2px 0 0;
+  color: #14202E;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.listado__negativo {
+  color: #C62828 !important;
+}
+.listado__fecha {
+  margin: 0 0 14px;
+  color: #566373;
+  font-size: 0.88rem;
+}
+.listado__acciones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+.listado__acciones form {
+  margin: 0;
+}
+.listado__total {
+  margin: 0 0 14px;
+  color: #566373;
+  font-weight: 600;
 }

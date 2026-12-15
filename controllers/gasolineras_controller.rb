@@ -15,7 +15,7 @@ class GasolinerasController < Sinatra::Base
   end
 
   helpers do
-    # Gasolineras registradas en la evaluación actual (para compararlas)
+   
     def ronda
       session[:ronda] ||= []
     end
@@ -24,7 +24,7 @@ class GasolinerasController < Sinatra::Base
       @gasolinera = current_user.gasolineras.find(params[:id])
     end
 
-    # Convierte el texto de un campo en número (nil si no es válido)
+    
     def dec(valor)
       texto = valor.to_s.strip.tr(',', '.')
       return BigDecimal('0') if texto.empty?

@@ -1,25 +1,23 @@
-# Compara los datos de antes con los de ahora de una misma gasolinera.
-# Recibe dos Evaluacion: la anterior (sale de la copia) y la actual.
+
 class ComparacionActual
   include FormatHelpers
 
-  # Para decidir si la gasolinera mejoró: rojo < amarillo < verde
+  
   NIVELES = { rojo: 0, amarillo: 1, verde: 2 }.freeze
 
-  # Cada cifra de la tabla: nombre, método de Evaluacion, formato y qué sentido es
-  # mejor (:mayor, :menor, o nil si no se juzga como buena ni mala)
+  
   CIFRAS = [
-    ['Ingresos por ventas',                :ingresos,          :money, :mayor],
-    ['Costo del combustible vendido',      :costo_vendido,     :money, nil],
-    ['Fletes',                             :fletes,            :money, :menor],
-    ['Utilidad neta',                      :utilidad,          :money, :mayor],
-    ['Margen neto',                        :margen,            :pct,   :mayor],
-    ['Combustible vendido de lo comprado', :rotacion,          :pct,   :mayor],
-    ['Galones que quedan',                 :galones_restantes, :gal,   nil],
-    ['Problemas y riesgos reportados',     :n_riesgos,         :num,   :menor]
+    ['Ingresos por ventas',:ingresos,:money,:mayor],
+    ['Costo del combustible vendido',:costo_vendido,:money, nil],
+    ['Fletes',:fletes,:money, :menor],
+    ['Utilidad neta',:utilidad,:money,:mayor],
+    ['Margen neto',:margen,:pct,:mayor],
+    ['Combustible vendido de lo comprado', :rotacion,:pct,:mayor],
+    ['Galones que quedan',:galones_restantes, :gal, nil],
+    ['Problemas y riesgos reportados',:n_riesgos,:num,:menor]
   ].freeze
 
-  # direccion: :sube, :baja o :igual.  tendencia: :mejoro, :empeoro, :igual o :neutral
+ 
   Fila = Struct.new(:nombre, :antes, :ahora, :cambio, :direccion, :tendencia)
 
   attr_reader :anterior, :actual
@@ -29,14 +27,13 @@ class ComparacionActual
     @actual   = actual
   end
 
-  # Las filas de la tabla: una por cifra, más la decisión sugerida
+  
   def filas
     @filas ||= CIFRAS.map { |nombre, metodo, formato, mejor| armar_fila(nombre, metodo, formato, mejor) } +
                [fila_decision]
   end
 
-  # :mejoro, :empeoro o :igual (primero cuenta el color del semáforo; si no cambió,
-  # cuenta la utilidad)
+  
   def tendencia
     @tendencia ||=
       if nivel_actual > nivel_anterior then :mejoro
@@ -46,7 +43,7 @@ class ComparacionActual
       end
   end
 
-  # Frase que resume el cambio
+  
   def veredicto
     antes = anterior.etiqueta.downcase
     ahora = actual.etiqueta.downcase
@@ -120,12 +117,12 @@ class ComparacionActual
     end
   end
 
-  # Igual que texto_de, pero los porcentajes se expresan en "puntos"
+  
   def texto_cambio(valor, formato)
     formato == :pct ? "#{format('%.1f', valor.to_f)} puntos" : texto_de(valor, formato)
   end
 
-  # Un cambio que se ve como cero ($0.00, 0.0 puntos, 0 gal...) cuenta como "sin cambio"
+
   def sin_cambio?(texto)
     texto.delete('^0-9').match?(/\A0*\z/)
   end

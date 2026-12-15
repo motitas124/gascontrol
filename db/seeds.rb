@@ -41,12 +41,20 @@ DEMO_GASOLINERAS = [
 if defined?(ActiveRecord)
   usuario = User.find_or_initialize_by(email: DEMO_USUARIO[:email])
   if usuario.new_record?
-    usuario.cedula = DEMO_USUARIO[:cedula]
-    usuario.password = usuario.password_confirmation = DEMO_USUARIO[:password]
-    usuario.save!
+    # Si otra cuenta ya usa la cédula de la demo, no se crea el usuario demo
+    # (así no falla el arranque de la aplicación).
+    if User.exists?(cedula: DEMO_USUARIO[:cedula])
+      puts 'Demo omitida: la cédula de la demo ya la usa otra cuenta.'
+      usuario = nil
+    else
+      usuario.cedula = DEMO_USUARIO[:cedula]
+      usuario.password = usuario.password_confirmation = DEMO_USUARIO[:password]
+      usuario.save!
+    end
   end
 
   DEMO_GASOLINERAS.each do |datos|
+    break if usuario.nil?
     next if usuario.gasolineras.exists?(nombre: datos[:nombre])
 
     g = usuario.gasolineras.create!(

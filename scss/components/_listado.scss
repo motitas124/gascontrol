@@ -1,0 +1,115 @@
+@use '../abstracts' as *;
+
+// Bloque: tarjetas con todas las gasolineras registradas (Comparativa actual)
+.listado {
+  @include cuadricula(repeat(auto-fill, minmax(300px, 1fr)), 18px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include hasta(movil) {
+    grid-template-columns: 1fr;
+  }
+
+  // Una tarjeta por gasolinera; el borde izquierdo lleva el color del semáforo
+  &__item {
+    @include superficie(14px);
+    display: flex;
+    flex-direction: column;
+    padding: 18px 20px;
+    border-left-width: 6px;
+
+    @each $nivel, $color in $colores-nivel {
+      &--#{$nivel} {
+        border-left-color: $color;
+      }
+    }
+  }
+
+  // Si no cabe la etiqueta al lado del nombre, baja a la línea de abajo
+  &__cabeza {
+    @include flex($justificacion: space-between, $alineacion: flex-start, $espacio: 10px);
+    flex-wrap: wrap;
+  }
+
+  &__nombre {
+    @include titulo(1.45rem, 1.15);
+    flex: 1 1 8rem;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  &__ubicacion {
+    margin: 0 0 14px;
+    color: $suave;
+  }
+
+  // Etiqueta pequeña con el color del semáforo
+  &__estado {
+    flex: none;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 700;
+    white-space: nowrap;
+
+    @each $nivel, $color in $colores-nivel {
+      &--#{$nivel} {
+        background: $color;
+      }
+    }
+
+    &--amarillo {
+      color: $texto-amarillo;
+    }
+  }
+
+  // Tres cifras en fila
+  &__cifras {
+    @include cuadricula(repeat(auto-fit, minmax(5.5rem, 1fr)), 8px);
+    margin: 0 0 12px;
+    padding: 12px;
+    border-radius: 10px;
+    background: $superficie;
+
+    dt {
+      color: $suave;
+      font-size: .8rem;
+    }
+
+    dd {
+      margin: 2px 0 0;
+      color: $tinta;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__negativo {
+    color: $rojo !important;
+  }
+
+  &__fecha {
+    margin: 0 0 14px;
+    color: $suave;
+    font-size: .88rem;
+  }
+
+  // Los botones quedan siempre al fondo de la tarjeta
+  &__acciones {
+    @include flex($espacio: 8px);
+    flex-wrap: wrap;
+    margin-top: auto;
+
+    form {
+      margin: 0;
+    }
+  }
+
+  &__total {
+    margin: 0 0 14px;
+    color: $suave;
+    font-weight: 600;
+  }
+}
