@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_01_000004) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_23_000001) do
   create_table "compras", force: :cascade do |t|
     t.integer "gasolinera_id", null: false
     t.string "combustible", null: false
@@ -46,6 +46,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_01_000004) do
     t.string "password_digest", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "cedula", null: false
+    t.index ["cedula"], name: "index_users_on_cedula", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
   end
 

@@ -1,14 +1,14 @@
 <div class="acceso">
   <section class="panel panel--suelto">
     <h1 class="panel__titulo">Crear cuenta</h1>
-    <p class="panel__subtitulo">Para crear un usuario necesitas el código único.</p>
 
     <form action="/register" method="post" autocomplete="off">
       <label class="campo">
-        <span class="campo__etiqueta">Código único</span>
-        <input class="entrada" type="text" name="codigo" inputmode="numeric" placeholder="Código de registro" value="<%= h(params[:codigo]) %>">
+        <span class="campo__etiqueta">Cédula</span>
+        <input class="entrada" type="text" name="cedula" inputmode="numeric" autocomplete="off"
+               pattern="[0-9]{10,13}" maxlength="13" minlength="10"
+               placeholder="Número de cédula" value="<%= h(params[:cedula]) %>" required>
       </label>
-      <% if @error_codigo %><p class="alerta alerta--error"><%= h(@error_codigo) %></p><% end %>
       <label class="campo">
         <span class="campo__etiqueta">Correo</span>
         <input class="entrada" type="email" name="email" placeholder="tucorreo@ejemplo.com" value="<%= h(@user.email) %>">

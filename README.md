@@ -61,7 +61,7 @@ bundle exec rake css:build
 bundle exec ruby app.rb
 ```
 
-Abre http://localhost:4567. Para crear un usuario se necesita el **código único de registro**: `252516` (se cambia con la variable `CODIGO_REGISTRO`).
+Abre http://localhost:4567. Para crear un usuario se necesita una **cédula** única.
 
 ### Datos de demostración
 
@@ -76,7 +76,6 @@ Crea el usuario `demo@gascontrol.com` con la contraseña `demo1234` y tres gasol
 | Variable | Para qué sirve | Valor por defecto |
 | --- | --- | --- |
 | `SESSION_SECRET` | Firma las cookies de sesión. En producción debe ser un valor largo y secreto. | Una clave solo para desarrollo |
-| `CODIGO_REGISTRO` | Código que se pide al crear un usuario. | `252516` |
 | `RACK_ENV` | Entorno (`development` o `production`). | `development` |
 
 ## Estilos con Sass y BEM
@@ -124,7 +123,7 @@ gascontrol/
 
 - Las contraseñas se guardan con **bcrypt** (`has_secure_password`).
 - Los datos se **validan en el servidor** antes de guardarse: correo y contraseña en `models/user.rb`, y los números de compras, ventas y fletes en el controlador.
-- El código único de registro se compara con `Rack::Utils.secure_compare` y la sesión se reinicia al iniciar sesión.
+- La sesión se reinicia al iniciar sesión.
 - Cada usuario solo puede ver y modificar sus propias gasolineras.
 
 ## Despliegue en Render

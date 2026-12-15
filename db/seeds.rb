@@ -7,7 +7,7 @@
 # Se puede ejecutar varias veces: no duplica los datos.
 # =====================================================================
 
-DEMO_USUARIO = { email: 'demo@gascontrol.com', password: 'demo1234' }.freeze
+DEMO_USUARIO = { email: 'demo@gascontrol.com', cedula: '00000000001', password: 'demo1234' }.freeze
 
 # Para cada combustible: [galones, precio por galón]
 DEMO_GASOLINERAS = [
@@ -41,6 +41,7 @@ DEMO_GASOLINERAS = [
 if defined?(ActiveRecord)
   usuario = User.find_or_initialize_by(email: DEMO_USUARIO[:email])
   if usuario.new_record?
+    usuario.cedula = DEMO_USUARIO[:cedula]
     usuario.password = usuario.password_confirmation = DEMO_USUARIO[:password]
     usuario.save!
   end

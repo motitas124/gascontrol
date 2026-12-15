@@ -1,11 +1,8 @@
 class AuthController < Sinatra::Base
-  # Código único que se pide para crear un usuario
-  CODIGO_REGISTRO = ENV.fetch('CODIGO_REGISTRO', '252516')
-
   set :views, File.expand_path('../views', __dir__)
   helpers AuthHelpers, FormatHelpers
 
-  # Registro (requiere el código único)
+  # Registro
   get '/register' do
     redirect '/gasolineras/nueva' if logged_in?
     @user = User.new
@@ -13,13 +10,8 @@ class AuthController < Sinatra::Base
   end
 
   post '/register' do
-    @user = User.new(email: params[:email], password: params[:password],
+    @user = User.new(email: params[:email], cedula: params[:cedula], password: params[:password],
                      password_confirmation: params[:password_confirmation])
-
-    unless Rack::Utils.secure_compare(params[:codigo].to_s.strip, CODIGO_REGISTRO)
-      @error_codigo = 'El código único es incorrecto.'
-      return erb(:register)
-    end
 
     if @user.save
       session.clear
