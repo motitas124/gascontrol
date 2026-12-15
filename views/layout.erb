@@ -23,6 +23,7 @@
       </a>
       <% if logged_in? %>
         <div class="usuario">
+          <a class="boton boton--fantasma" href="/comparativa-actual">Comparativa actual</a>
           <span class="usuario__correo"><%= h(current_user.email) %></span>
           <form class="usuario__formulario" action="/logout" method="post">
             <button type="submit" class="boton boton--fantasma">Cerrar sesión</button>

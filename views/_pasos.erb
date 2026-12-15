@@ -1,3 +1,18 @@
+<% if @gasolinera && @gasolinera.persisted? && session[:actualizando] == @gasolinera.id %>
+  <aside class="actualizando" role="status">
+    <p class="actualizando__texto">
+      Estás poniendo <strong>datos nuevos</strong> a <strong><%= h(@gasolinera.nombre) %></strong>.
+      Lo que ves en cada paso son los datos anteriores: cámbialos por los nuevos.
+      Al terminar los riesgos verás la comparativa.
+    </p>
+    <div class="actualizando__botones">
+      <a class="boton boton--chico" href="/comparativa-actual/<%= @gasolinera.id %>">Ver comparativa ahora</a>
+      <form class="actualizando__formulario" action="/comparativa-actual/salir" method="post">
+        <button type="submit" class="boton boton--chico">Dejar de comparar</button>
+      </form>
+    </div>
+  </aside>
+<% end %>
 <% pasos = [[1, 'Gasolinera', 'editar'], [2, 'Galones comprados', 'compras'], [3, 'Trailers', 'trailers'], [4, 'Galones vendidos', 'ventas'], [5, 'Riesgos', 'riesgos']] %>
 <ol class="pasos" aria-label="Pasos del registro">
   <% pasos.each do |num, nombre, ruta| %>

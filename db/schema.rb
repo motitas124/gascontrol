@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_23_000001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_000001) do
   create_table "compras", force: :cascade do |t|
     t.integer "gasolinera_id", null: false
     t.string "combustible", null: false
@@ -41,6 +41,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_23_000001) do
     t.index ["user_id"], name: "index_gasolineras_on_user_id"
   end
 
+  create_table "respaldos", force: :cascade do |t|
+    t.integer "gasolinera_id", null: false
+    t.text "datos", null: false
+    t.boolean "terminado", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["gasolinera_id"], name: "index_respaldos_on_gasolinera_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", null: false
     t.string "password_digest", null: false
@@ -64,5 +73,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_23_000001) do
   add_foreign_key "compras", "gasolineras"
   add_foreign_key "fletes", "gasolineras"
   add_foreign_key "gasolineras", "users"
+  add_foreign_key "respaldos", "gasolineras"
   add_foreign_key "ventas", "gasolineras"
 end

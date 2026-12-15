@@ -1,0 +1,26 @@
+@use '../abstracts' as *;
+
+// Bloque: aviso que se muestra en los 5 pasos mientras se ponen datos nuevos
+.actualizando {
+  @include flex($justificacion: space-between, $espacio: 12px);
+  flex-wrap: wrap;
+  margin-top: 18px;
+  padding: 12px 16px;
+  border: 1.5px solid $cielo;
+  border-radius: 10px;
+  background: $info-fondo;
+
+  &__texto {
+    flex: 1 1 320px;
+    margin: 0;
+  }
+
+  &__botones {
+    @include flex($espacio: 8px);
+    flex-wrap: wrap;
+  }
+
+  &__formulario {
+    margin: 0;
+  }
+}

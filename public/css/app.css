@@ -583,3 +583,113 @@ textarea:focus-visible {
   font-weight: 700;
   cursor: pointer;
 }
+
+.comparacion__veredicto {
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  border: 2px solid;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.comparacion__veredicto--mejoro {
+  background: #E6F4EA;
+  border-color: #1E8E3E;
+  color: #14612B;
+}
+.comparacion__veredicto--empeoro {
+  background: #FDECEC;
+  border-color: #C62828;
+  color: #8E1B1B;
+}
+.comparacion__veredicto--igual {
+  background: #E8F3FA;
+  border-color: #00A6D6;
+  color: #12263F;
+}
+.comparacion__duelo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+@media (max-width: 700px) {
+  .comparacion__duelo {
+    grid-template-columns: 1fr;
+  }
+}
+.comparacion__rotulo {
+  display: block;
+  color: #566373;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.comparacion__ahora {
+  font-weight: 700;
+}
+.comparacion__cambio {
+  position: relative;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.comparacion__cambio--mejoro {
+  color: #14612B;
+}
+.comparacion__cambio--empeoro {
+  color: #8E1B1B;
+}
+.comparacion__cambio--igual, .comparacion__cambio--neutral {
+  color: #566373;
+}
+.comparacion__lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .comparacion__tabla {
+    font-size: 0.8rem;
+  }
+  .comparacion__tabla th, .comparacion__tabla td {
+    padding: 7px 4px;
+  }
+  .comparacion__tabla .comparacion__cambio {
+    white-space: normal;
+  }
+}
+.comparacion__detalle {
+  margin-top: 18px;
+}
+
+.actualizando {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  padding: 12px 16px;
+  border: 1.5px solid #00A6D6;
+  border-radius: 10px;
+  background: #E8F3FA;
+}
+.actualizando__texto {
+  flex: 1 1 320px;
+  margin: 0;
+}
+.actualizando__botones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.actualizando__formulario {
+  margin: 0;
+}

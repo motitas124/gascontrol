@@ -6,6 +6,7 @@ class Gasolinera < ActiveRecord::Base
   has_many :compras, dependent: :destroy
   has_many :ventas,  dependent: :destroy
   has_many :fletes,  dependent: :destroy
+  has_many :respaldos, dependent: :destroy   # copias de datos anteriores (Comparativa actual)
 
   validates :nombre,    presence: { message: 'El nombre de la gasolinera es obligatorio' }
   validates :ubicacion, presence: { message: 'La ubicación de la gasolinera es obligatoria' }

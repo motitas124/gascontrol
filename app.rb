@@ -14,9 +14,12 @@ require_relative 'models/venta'
 require_relative 'models/flete'
 require_relative 'models/user'
 require_relative 'models/evaluacion'
+require_relative 'models/respaldo'
+require_relative 'models/comparacion_actual'
 
 require_relative 'controllers/auth_controller'
 require_relative 'controllers/gasolineras_controller'
+require_relative 'controllers/actualizaciones_controller'
 
 class App < Sinatra::Base
   register Sinatra::ActiveRecordExtension
@@ -37,6 +40,7 @@ class App < Sinatra::Base
   set :session_secret, Digest::SHA512.hexdigest(clave_sesion)
 
   use AuthController
+  use ActualizacionesController   # va antes: atiende el último paso cuando se compara
   use GasolinerasController
 
   get('/') { redirect '/gasolineras/nueva' }

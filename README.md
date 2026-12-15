@@ -26,6 +26,15 @@ Aplicación web que evalúa si una gasolinera es rentable. Se registran las comp
 
 Con una sola gasolinera se muestra el semáforo con la explicación. Con dos o más se abre la comparativa.
 
+### Comparativa actual
+
+El botón **Comparativa actual** de la cabecera sirve para ver cómo cambió una gasolinera que ya está registrada:
+
+1. Se elige la gasolinera de la lista.
+2. El programa guarda una copia de sus datos de ese momento (tabla `respaldos`).
+3. Se pasa por los mismos 5 pasos para escribir los datos nuevos.
+4. Al terminar los riesgos se muestra la comparativa: el semáforo de antes y de ahora, una tabla con cada cifra (antes, ahora y cambio) y una frase que resume si mejoró o empeoró.
+
 ### Cómo se calcula el semáforo
 
 ```
@@ -108,8 +117,9 @@ gascontrol/
 ├── Gemfile  Rakefile       # gemas y tareas (db:migrate, css:build, demo:cargar)
 ├── render.yaml  Procfile   # despliegue
 ├── config/database.yml     # base de datos por entorno
-├── models/                 # Gasolinera, Compra, Venta, Flete, User, Evaluacion (semáforo)
-├── controllers/            # AuthController, GasolinerasController
+├── models/                 # Gasolinera, Compra, Venta, Flete, User, Evaluacion (semáforo),
+│                           # Respaldo y ComparacionActual (comparativa actual)
+├── controllers/            # AuthController, GasolinerasController, ActualizacionesController
 ├── helpers/                # formato de dinero y autenticación
 ├── views/                  # vistas ERB
 ├── db/migrate/  db/seeds.rb

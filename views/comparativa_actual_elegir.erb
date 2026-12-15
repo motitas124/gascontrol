@@ -1,0 +1,29 @@
+<section class="panel panel--suelto">
+  <h1 class="panel__titulo">Comparativa actual</h1>
+  <p class="panel__subtitulo">Elige una gasolinera que ya registraste. Vas a poner sus datos nuevos y al final verás los datos de antes junto a los de ahora.</p>
+
+  <% if @gasolineras.empty? %>
+    <p class="alerta alerta--info">
+      Todavía no tienes gasolineras registradas.
+      <a href="/gasolineras/nueva">Registra la primera</a> y luego vuelve aquí.
+    </p>
+  <% else %>
+    <form action="/comparativa-actual" method="post">
+      <label class="campo">
+        <span class="campo__etiqueta">Gasolinera</span>
+        <select class="entrada" name="gasolinera_id" required>
+          <option value="">Elige una gasolinera</option>
+          <% @gasolineras.each do |g| %>
+            <option value="<%= g.id %>"<%= ' selected' if params[:gasolinera_id].to_s == g.id.to_s %>><%= h(g.nombre) %> (<%= h(g.ubicacion) %>)</option>
+          <% end %>
+        </select>
+      </label>
+
+      <% if @error %><p class="alerta alerta--error"><%= h(@error) %></p><% end %>
+
+      <div class="acciones">
+        <button type="submit" class="boton boton--primario">Poner datos nuevos</button>
+      </div>
+    </form>
+  <% end %>
+</section>

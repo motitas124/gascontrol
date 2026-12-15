@@ -1,0 +1,61 @@
+<section class="panel panel--suelto comparacion">
+  <h1 class="panel__titulo">Comparativa actual</h1>
+  <p class="panel__subtitulo"><strong><%= h(@gasolinera.nombre) %></strong> · <%= h(@gasolinera.ubicacion) %></p>
+
+  <p class="comparacion__veredicto comparacion__veredicto--<%= @cambio.tendencia %>" role="status"><%= h(@cambio.veredicto) %></p>
+
+  <div class="comparacion__duelo">
+    <% [['Antes', @anterior], ['Ahora', @actual]].each do |rotulo, ev| %>
+      <div class="comparacion__lado">
+        <span class="comparacion__rotulo"><%= rotulo %></span>
+        <div class="semaforo semaforo--compacto semaforo--<%= ev.nivel %>">
+          <span class="semaforo__luz" aria-hidden="true"></span>
+          <span><%= ev.etiqueta %></span>
+        </div>
+        <% if ev.accion %>
+          <div class="accion accion--<%= ev.nivel == :rojo ? 'vender' : 'conservar' %>"><%= ev.accion %></div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <h2 class="panel__encabezado panel__encabezado--separado">Cifras: antes y ahora</h2>
+  <div class="tabla-datos__contenedor">
+    <table class="tabla-datos comparacion__tabla">
+      <thead>
+        <tr><th>Cifra</th><th>Antes</th><th>Ahora</th><th>Cambio</th></tr>
+      </thead>
+      <tbody>
+        <% @cambio.filas.each do |f| %>
+          <% flecha  = { sube: '▲', baja: '▼' }[f.direccion] %>
+          <% palabra = { mejoro: 'mejoró', empeoro: 'empeoró' }[f.tendencia] %>
+          <tr>
+            <td><%= h(f.nombre) %></td>
+            <td><%= h(f.antes) %></td>
+            <td class="comparacion__ahora"><%= h(f.ahora) %></td>
+            <td class="comparacion__cambio comparacion__cambio--<%= f.tendencia %>">
+              <% if flecha %><span aria-hidden="true"><%= flecha %></span><% end %>
+              <%= h(f.cambio) %>
+              <% if palabra %><span class="comparacion__lector">(<%= palabra %>)</span><% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <details class="desplegable comparacion__detalle" open>
+    <summary class="desplegable__titulo">Ahora: <%= @actual.titulo_detalle %></summary>
+    <p><%= h(@actual.intro) %></p>
+    <ul class="lista-detalle">
+      <% @actual.detalle.each do |texto| %>
+        <li class="lista-detalle__item"><%= h(texto) %></li>
+      <% end %>
+    </ul>
+  </details>
+
+  <div class="acciones">
+    <a class="boton" href="/gasolineras/<%= @gasolinera.id %>/resultado">Ver resultado actual</a>
+    <a class="boton boton--primario" href="/comparativa-actual">Comparar otra gasolinera</a>
+  </div>
+</section>
